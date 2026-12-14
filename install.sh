@@ -18,10 +18,10 @@ for src in "$repo"/.config/*; do
     cp -r "$src" "$dest"
 done
 
-wall="$HOME/Pictures/wallpapers/wallhaven-d8vvlo.png"
+wall="$HOME/Pictures/wallpapers/wallhaven-jel1jq.jpg"
 if [ ! -f "$wall" ]; then
     mkdir -p "$(dirname "$wall")"
-    curl -fL -o "$wall" https://w.wallhaven.cc/full/d8/wallhaven-d8vvlo.png
+    curl -fL -o "$wall" https://w.wallhaven.cc/full/je/wallhaven-jel1jq.jpg
 fi
 
 sudo systemctl enable --now NetworkManager bluetooth
