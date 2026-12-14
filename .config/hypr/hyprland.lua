@@ -73,13 +73,13 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in  = 0,
-        gaps_out = 0,
+        gaps_in  = 6,
+        gaps_out = 12,
 
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
+            active_border   = "rgba(cba6f7ff)", -- purple from colors.css
             inactive_border = "rgba(595959aa)",
         },
 
@@ -89,7 +89,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 0,
+        rounding       = 12,
         rounding_power = 2,
 
         active_opacity   = 1.0,
@@ -124,11 +124,11 @@ hl.curve("quick",        { type = "bezier", points = { {0.15, 0},  {0.1, 1} } })
 hl.curve("easeOutQuint", { type = "bezier", points = { {0.23, 1},  {0.32, 1} } })
 
 -- Minimal: short fades and a slight pop, no sliding. Speed is in tenths of a second.
-hl.animation({ leaf = "global",     enabled = true,  speed = 2,   bezier = "quick" })
-hl.animation({ leaf = "windows",    enabled = true,  speed = 2,   bezier = "easeOutQuint", style = "popin 95%" })
-hl.animation({ leaf = "fade",       enabled = true,  speed = 1.5, bezier = "quick" })
-hl.animation({ leaf = "layers",     enabled = true,  speed = 1.5, bezier = "quick",        style = "fade" })
-hl.animation({ leaf = "workspaces", enabled = true,  speed = 1.5, bezier = "quick",        style = "fade" })
+hl.animation({ leaf = "global",     enabled = true,  speed = 4,   bezier = "quick" })
+hl.animation({ leaf = "windows",    enabled = true,  speed = 4,   bezier = "easeOutQuint", style = "popin 95%" })
+hl.animation({ leaf = "fade",       enabled = true,  speed = 3.5, bezier = "quick" })
+hl.animation({ leaf = "layers",     enabled = true,  speed = 3.5, bezier = "quick",        style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true,  speed = 4, bezier = "quick",        style = "fade" })
 hl.animation({ leaf = "border",     enabled = false })
 
 
@@ -207,6 +207,16 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
 hl.bind(mainMod .. " + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
+
+-- Super+G: toggle gaps and rounded corners, so windows fill the whole screen
+local filled = false
+hl.bind(mainMod .. " + G", function()
+    filled = not filled
+    hl.config({
+        general    = { gaps_in = filled and 0 or 6, gaps_out = filled and 0 or 12 },
+        decoration = { rounding = filled and 0 or 12 },
+    })
+end)
 
 -- Focus movement
 hl.bind(mainMod .. " + LEFT",  hl.dsp.focus({ direction = "left" }))
