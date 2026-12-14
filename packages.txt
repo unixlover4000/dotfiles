@@ -1,0 +1,42 @@
+# Desktop
+hyprland
+hyprpaper
+hyprlock
+hyprlauncher
+hyprshutdown
+hyprshot
+xdg-desktop-portal-hyprland
+waybar
+swaync
+# Apps
+foot
+thunar
+brave-bin
+fastfetch
+pavucontrol
+# Audio, network, bluetooth, keys
+pipewire
+pipewire-pulse
+wireplumber
+libpulse
+playerctl
+brightnessctl
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+# Fonts
+ttf-jetbrains-mono-nerd
+# Neovim and what its plugins/LSPs need
+neovim
+git
+base-devel
+ripgrep
+fd
+nodejs
+npm
+python
+unzip
+wget
+wl-clipboard
+tree-sitter-cli
